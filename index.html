@@ -1,220 +1,51 @@
 <!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0230"><meta name="description" content="모아크래프트가 만드는 안드로이드 앱, 모아독을 만나보세요. MoaCraft builds Android apps for reading and watching on the go.">
 <title>MoaCraft · 모아크래프트</title>
-<meta name="description" content="MoaCraft 공식 홈페이지입니다. 안드로이드 뷰어 겸 미디어 플레이어 MoaDock(모아독)과 개인정보처리방침, 사용 가이드를 안내합니다.">
 <link rel="canonical" href="https://moacraft.com/">
-<style>*{box-sizing:border-box}
-:root{color-scheme:light;--navy:#171635;--navy-soft:#23224d;--ink:#161b33;--body:#3c435c;--muted:#5c657e;--bg:#f5f7fb;--card:#ffffff;--line:#dce2ee;--mint:#5ce6c8;--sea:#00675d;--sea-hover:#00524a;--tint:#eaf7f4;--focus:#d98218}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--body);font:1rem/1.72 system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-a{color:var(--sea);text-underline-offset:.24em}
-a:hover{color:var(--sea-hover)}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--navy);padding:10px 16px;font-weight:700;z-index:100}
-.skip:focus{left:12px;top:12px}
-.wrap{width:min(1080px,92%);margin-inline:auto}
-.site-header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:12px}
-.logo-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;border-radius:10px;padding:2px}
-.logo-link:hover{opacity:.9}
-.brand-svg{display:block;height:36px;width:auto}
-.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.nav-links a{color:#d8e4f5;text-decoration:none;font-size:.93rem;font-weight:600;padding:8px 14px;border-radius:999px;transition:background .15s,color .15s}
-.nav-links a:hover{background:rgba(255,255,255,.12);color:#fff}
-.nav-links a[aria-current="page"]{background:var(--mint);color:var(--navy);font-weight:750}
-.hero{background:linear-gradient(155deg,var(--navy) 0%,var(--navy-soft) 100%);color:#fff;padding:56px 0 60px}
-.kicker{display:inline-block;color:var(--mint);font-size:.82rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
-.hero h1{margin:0;color:#fff;font-size:clamp(2rem,5vw,3.1rem);line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
-.hero p{margin:16px 0 0;color:#d6def0;font-size:1.06rem;max-width:62ch}
-.cta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:.95rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;line-height:1.3;transition:transform .12s,background .15s,border-color .15s}
-.btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--mint);color:var(--navy)}
-.btn-primary:hover{background:#7beed5;color:var(--navy)}
-.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.28)}
-.btn-ghost:hover{background:rgba(255,255,255,.16);color:#fff}
-.btn-outline{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn-outline:hover{border-color:var(--sea);color:var(--sea)}
-.btn-copy{background:#eef4f3;color:var(--sea);border:1px solid #c7e3de;padding:8px 14px;border-radius:10px;font-size:.88rem;font-weight:700;cursor:pointer}
-.btn-copy:hover{background:#dff0ec}
-main{padding-block:44px 64px}
-.section-block{margin-bottom:44px}
-.section-block:last-child{margin-bottom:0}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-h2{margin:0;color:var(--ink);font-size:clamp(1.4rem,3vw,1.85rem);line-height:1.3;letter-spacing:-.025em}
-h3{margin:0 0 8px;color:var(--ink);font-size:1.12rem;line-height:1.4}
-.sub-desc{margin:6px 0 0;color:var(--muted);font-size:.96rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 2px 10px rgba(23,22,53,.04)}
-.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.product-card{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
-.md-icon{width:clamp(76px,12vw,108px);height:auto;border-radius:22%;border:1px solid rgba(255,255,255,.18);display:block;flex-shrink:0}
-.badge{display:inline-block;background:var(--tint);color:var(--sea);font-size:.8rem;font-weight:750;padding:4px 10px;border-radius:999px;margin-bottom:10px}
-.dir-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;transition:border-color .15s,transform .12s}
-.dir-card:hover{border-color:var(--sea);transform:translateY(-2px)}
-.dir-path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;color:var(--sea);font-weight:700}
-.dir-title{font-weight:750;color:var(--ink);font-size:1.02rem}
-.dir-desc{font-size:.9rem;color:var(--muted);margin:0}
-.lang-jump{display:inline-flex;background:rgba(255,255,255,.1);padding:4px;border-radius:999px;gap:4px}
-.lang-jump a{color:#e6eefb;text-decoration:none;font-size:.86rem;font-weight:700;padding:5px 14px;border-radius:999px}
-.lang-jump a:hover{background:rgba(255,255,255,.18);color:#fff}
-.drive-box{background:var(--tint);border:1px solid #c3e4dc;border-left:4px solid var(--sea);border-radius:14px;padding:22px 24px;margin-top:20px}
-.drive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
-.drive-item{background:#fff;border:1px solid #d5ebe5;border-radius:12px;padding:16px 18px}
-.drive-item h4{margin:0 0 6px;color:var(--ink);font-size:1rem}
-.drive-item p{margin:0;font-size:.93rem}
-code{font-size:.88em;color:#065750;background:#e6f4f0;border-radius:5px;padding:.1em .35em}
-.policy-note{margin:14px 0 0;font-size:.93rem;color:var(--ink);font-weight:600}
-.breadcrumb{font-size:.88rem;color:#b8c7e0;margin-bottom:14px}
-.breadcrumb a{color:var(--mint);text-decoration:none;font-weight:650}
-.breadcrumb a:hover{text-decoration:underline}
-.divider{border:0;border-top:1px solid var(--line);margin:44px 0}
-.site-footer{background:#fff;border-top:1px solid var(--line);padding:30px 0 42px;color:var(--muted);font-size:.93rem}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.footer-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.footer-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.copy-status{font-size:.85rem;color:var(--sea);font-weight:700}
-@media(max-width:860px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.drive-grid{grid-template-columns:1fr}}
-@media(max-width:680px){.grid-2,.grid-4{grid-template-columns:1fr}.product-card{grid-template-columns:1fr;gap:16px}.hero{padding:38px 0 42px}.card{padding:20px}}</style>
+<link rel="icon" href="/media/moacraft.png">
 <script>
-if (/^#(content|toc|files|drive|services|purchases|deletion|rights)$/.test(location.hash)) {
-  location.replace('/moadock/privacy/' + location.hash);
-}
+if (/^#(content|toc|files|drive|services|purchases|deletion|rights)$/.test(location.hash)) location.replace("/moadock/privacy/"+location.hash);
+if (/^#en(?:$|-)/.test(location.hash)) document.documentElement.lang='en';
 </script>
-</head>
-<body>
-<a class="skip" href="#main">본문 바로가기</a>
-<header class="site-header">
-<div class="wrap nav-bar">
-  <a class="logo-link" href="/" aria-label="MoaCraft 메인으로 이동"><svg class="brand-svg" width="132" height="36" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<rect width="220" height="60" rx="12" fill="#171635"/>
-<path d="M22 44V16H32.5L42 31.5L51.5 16H62V44H53V28.5L44.2 42H39.8L31 28.5V44H22Z" fill="#FFFFFF"/>
-<text x="70" y="27" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="800" letter-spacing="-0.02em">oa</text>
-<text x="70" y="44" fill="#5ce6c8" font-family="system-ui,-apple-system,sans-serif" font-size="21" font-weight="900" letter-spacing="-0.03em">Craft</text>
-<rect x="22" y="49" width="176" height="2.6" rx="1.3" fill="#FFFFFF"/>
-</svg></a>
-  <nav class="nav-links" aria-label="주요 메뉴">
-    <a href="/" aria-current="page">MoaCraft</a>
-    <a href="/moadock/">MoaDock</a>
-    <a href="/moadock/guide/">사용 가이드</a>
-    <a href="/moadock/privacy/">개인정보처리방침</a>
-  </nav>
-</div>
-</header>
-<section class="hero">
-  <div class="wrap">
-    <span class="kicker">MoaCraft Studio</span>
-    <h1>읽고, 보고, 이어 보는<br>일상 도구를 만듭니다.</h1>
-    <p>MoaCraft는 기기 안의 문서·책·만화·미디어를 깔끔하게 다루는 안드로이드 앱을 개발하고 운영합니다. <span lang="en">MoaCraft builds Android reader and media tools, including MoaDock.</span></p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="/moadock/">MoaDock(모아독) 살펴보기 →</a>
-      <a class="btn btn-ghost" href="/moadock/privacy/">개인정보처리방침</a>
-      <a class="btn btn-ghost" href="mailto:moacraft.support@gmail.com">문의하기</a>
-    </div>
-  </div>
-</section>
-<main id="main" class="wrap">
-  <section class="section-block" id="ko" aria-labelledby="products-heading">
-    <div class="section-head">
-      <div>
-        <h2 id="products-heading">제품 · Products</h2>
-        <p class="sub-desc">MoaCraft가 운영하는 대표 안드로이드 앱입니다.</p>
-      </div>
-    </div>
-    <div class="card product-card">
-      <img class="md-icon" width="120" height="120" alt="MoaDock 로고" src="data:image/png;base64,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">
-      <div>
-        <span class="badge">Android · Reader &amp; Media Player</span>
-        <h3>MoaDock · 모아독</h3>
-        <p style="margin:0 0 16px">로그인 없이 기기에 저장된 HWP·PDF·전자책·압축 만화·영상·음악을 한곳에서 열고 재생할 수 있습니다. Google Drive 연결과 기기 간 이어보기는 선택 기능으로 제공합니다.</p>
-        <div class="cta-row" style="margin-top:0">
-          <a class="btn btn-primary" href="/moadock/">모아독 페이지 열기</a>
-          <a class="btn btn-outline" href="/moadock/guide/">웹툰으로 사용법 보기</a>
-          <a class="btn btn-outline" href="/moadock/privacy/">개인정보처리방침</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-block" aria-labelledby="dir-heading">
-    <div class="section-head">
-      <div>
-        <h2 id="dir-heading">공식 안내 주소 · Site Directory</h2>
-        <p class="sub-desc">원하는 페이지로 현재 창에서 바로 이동합니다.</p>
-      </div>
-    </div>
-    <div class="grid-4">
-      <a class="card dir-card" href="/">
-        <span class="dir-path">moacraft.com/</span>
-        <span class="dir-title">회사 홈페이지</span>
-        <p class="dir-desc">MoaCraft 브랜드 소개와 공식 제품 안내</p>
-      </a>
-      <a class="card dir-card" href="/moadock/">
-        <span class="dir-path">/moadock/</span>
-        <span class="dir-title">모아독 홈페이지</span>
-        <p class="dir-desc">국·영문 사용 장면 및 Google Drive 권한 안내</p>
-      </a>
-      <a class="card dir-card" href="/moadock/privacy/">
-        <span class="dir-path">/moadock/privacy/</span>
-        <span class="dir-title">개인정보처리방침</span>
-        <p class="dir-desc">국문·영문 데이터 처리 및 권리 행사 안내</p>
-      </a>
-      <a class="card dir-card" href="/moadock/guide/">
-        <span class="dir-path">/moadock/guide/</span>
-        <span class="dir-title">사용 가이드 · 웹툰</span>
-        <p class="dir-desc">수달 모아와 함께 보는 모아의 서랍장 5편</p>
-      </a>
-    </div>
-  </section>
-
-  <section class="section-block" id="en" lang="en" aria-labelledby="en-heading">
-    <div class="card">
-      <span class="badge">English Overview</span>
-      <h2 id="en-heading" style="font-size:1.35rem;margin-bottom:10px">About MoaCraft &amp; MoaDock</h2>
-      <p style="margin:0 0 16px">MoaCraft develops and operates <strong>MoaDock</strong>, an Android reader and media player. Users can open local PDFs, Office documents, e-books, comic archives, videos, music, and HWP/HWPX files without signing in. Optional Google Drive integration supports read-only file browsing and private app-data sync, and Google user data is never used for advertising.</p>
-      <div class="cta-row" style="margin-top:0">
-        <a class="btn btn-outline" href="/moadock/#en">MoaDock Overview (EN)</a>
-        <a class="btn btn-outline" href="/moadock/privacy/en.html">Privacy Policy (EN)</a>
-        <a class="btn btn-outline" href="/moadock/guide/" hreflang="ko">Comic Guide (Korean)</a>
-      </div>
-    </div>
-  </section>
-</main>
-<footer class="site-footer">
-<div class="wrap footer-inner">
-  <div class="footer-left">
-    <a class="logo-link" href="/" aria-label="MoaCraft 메인으로 이동"><svg class="brand-svg" width="132" height="36" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<rect width="220" height="60" rx="12" fill="#171635"/>
-<path d="M22 44V16H32.5L42 31.5L51.5 16H62V44H53V28.5L44.2 42H39.8L31 28.5V44H22Z" fill="#FFFFFF"/>
-<text x="70" y="27" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="800" letter-spacing="-0.02em">oa</text>
-<text x="70" y="44" fill="#5ce6c8" font-family="system-ui,-apple-system,sans-serif" font-size="21" font-weight="900" letter-spacing="-0.03em">Craft</text>
-<rect x="22" y="49" width="176" height="2.6" rx="1.3" fill="#FFFFFF"/>
-</svg></a>
-    <span>© MoaCraft · Support / 문의</span>
-  </div>
-  <div class="footer-right">
-    <a href="mailto:moacraft.support@gmail.com">moacraft.support@gmail.com</a> <button type="button" class="btn-copy" data-copy-email data-copied="복사 완료">이메일 복사</button>
-  </div>
-</div>
-</footer>
-<script>
-document.addEventListener('click',function(e){
-  var b=e.target.closest('[data-copy-email]');
-  if(!b)return;
-  var email='moacraft.support@gmail.com';
-  var done=function(){
-    var orig=b.getAttribute('data-orig')||b.textContent;
-    b.setAttribute('data-orig',orig);
-    b.textContent=b.getAttribute('data-copied')||'복사됨';
-    setTimeout(function(){b.textContent=orig;},1800);
-  };
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(email).then(done,function(){prompt('Email:',email);});
-  }else{prompt('Email:',email);}
-});
-</script>
-</body>
-</html>
+<link rel="stylesheet" href="/media/site-v3.css">
+<script defer src="/media/site-v3.js"></script>
+</head><body>
+<div class="language" id="ko" lang="ko"><a href="#ko-content" class="skip">본문 바로가기</a><header><div class="wrap bar"><a class="brand" href="/" aria-label="모아크래프트 홈"><img src="/media/moacraft.png" width="1254" height="1254" alt="MoaCraft"></a><nav class="mainnav" id="nav-ko" aria-label="주 메뉴">
+ <a href="/moadock/" >모아독</a>
+ <a href="/moadock/guide/">웹툰 가이드</a>
+ <a href="#ko-contact">문의하기</a>
+ </nav><div class="tools"><a class="switch" lang="en" href="#en" aria-label="English"><svg class="ic globe" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/></svg>EN</a>
+ <button class="burger" type="button" aria-expanded="false" aria-controls="nav-ko" aria-label="메뉴"><svg class="ic menu" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></button></div></div></header><main id="ko-content"><section class="hero"><div class="wrap mast"><div class="copy">
+ <h1>읽고, 보고,<br><em>어디서나 이어서.</em></h1>
+ <p>모아크래프트는 책과 만화, 영화를 한곳에서<br>즐길 수 있는 안드로이드 앱을 만듭니다.</p>
+ <a class="cta primary" href="/moadock/">모아독 살펴보기 <svg class="ic arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+ <div class="sky"><img src="/media/night.webp" width="1536" height="1024" alt="별빛 아래 고래 등에 앉아 책을 읽는 수달 모아" fetchpriority="high"></div>
+ <a class="down" href="#ko-app" aria-label="모아독 소개로 이동"><svg class="ic next" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></section>
+ <section class="spot" id="ko-app"><div class="wrap split"><div class="fan"><div class="device sheet "><img alt="제주 여행 계획 엑셀 일정표" src="/media/sheet.webp" loading="lazy" decoding="async"></div><div class="device comic "><img alt="별을 따라가는 압축 만화" src="/media/comic.webp" loading="lazy" decoding="async"></div><div class="device film "><img alt="호수 풍경을 재생하는 영상 플레이어" src="/media/film.webp" loading="lazy" decoding="async"></div></div><div class="detail"><div class="appname"><img src="/media/moadock.png" alt="" width="60" height="60">MoaDock</div>
+ <h2>가방 속 책장과<br>손안의 영화관</h2>
+ <p>출근길에 읽던 만화도, 주말에 보던 영화도 모아독에서 열어보세요. 휴대폰에 저장된 파일은 로그인 없이 바로 볼 수 있어요.</p>
+ <a class="cta textlink" href="/moadock/">모아독 기능 보기 <svg class="ic arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></section><section class="comicband"><div class="wrap strip"><div><p class="overline">모아의 서랍장  ·  웹툰 5편</p>
+ <h2>수달 모아와 함께<br>첫 책을 열어 볼까요?</h2>
+ <a class="cta ink" href="/moadock/guide/">웹툰으로 배우기 <svg class="ic arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><a class="comicpeek" href="/moadock/guide/" aria-label="모아의 서랍장 1화 보기"><img src="/moadock/guide/moa-01.jpg" width="1080" height="9200" alt="책 더미에서 고래 책을 찾는 모아" loading="lazy"></a></div></section></main><footer id="ko-contact"><div class="wrap"><div class="closing"><div><a class="brand" href="/" aria-label="모아크래프트 홈"><img src="/media/moacraft.png" width="1254" height="1254" alt="MoaCraft"></a><p>모아크래프트 © 2026</p></div><div class="reach"><p>궁금한 점이나 제안이 있으신가요?</p><div class="email"><a href="mailto:moacraft.support@gmail.com">moacraft.support@gmail.com</a><button data-copy type="button" aria-label="이메일 주소 복사"><svg class="ic copy" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5v-.5A2.5 2.5 0 0 0 12.5 2h-8A2.5 2.5 0 0 0 2 4.5v8A2.5 2.5 0 0 0 4.5 15H5"/></svg><svg class="ic check" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button></div><span class="note" role="status"></span></div></div>
+ <div class="footlinks"><a href="/">MoaCraft</a><a href="/moadock/">MoaDock</a><a href="/moadock/guide/">사용 가이드</a><a href="/moadock/privacy/" class="policy">개인정보처리방침</a><a href="/moadock/privacy/#rights">데이터 삭제 요청</a></div></div></footer></div>
+<div class="language" id="en" lang="en"><a href="#en-content" class="skip">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/#en" aria-label="MoaCraft home"><img src="/media/moacraft.png" width="1254" height="1254" alt="MoaCraft"></a><nav class="mainnav" id="nav-en" aria-label="Main">
+ <a href="/moadock/#en" >MoaDock</a>
+ <a href="/moadock/guide/">Comic guide (KO)</a>
+ <a href="#en-contact">Contact</a>
+ </nav><div class="tools"><a class="switch" lang="ko" href="#ko" aria-label="한국어"><svg class="ic globe" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/></svg>한국어</a>
+ <button class="burger" type="button" aria-expanded="false" aria-controls="nav-en" aria-label="Menu"><svg class="ic menu" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></button></div></div></header><main id="en-content"><section class="hero"><div class="wrap mast"><div class="copy">
+ <h1>Read. Watch.<br><em>Pick up anywhere.</em></h1>
+ <p>MoaCraft builds Android apps that bring books, comics and films together in one place.</p>
+ <a class="cta primary" href="/moadock/#en">Explore MoaDock <svg class="ic arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+ <div class="sky"><img src="/media/night.webp" width="1536" height="1024" alt="Moa the otter reading on a whale under the stars" fetchpriority="high"></div>
+ <a class="down" href="#en-app" aria-label="See the app"><svg class="ic next" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></section>
+ <section class="spot" id="en-app"><div class="wrap split"><div class="fan"><div class="device sheet "><img alt="A spreadsheet with a travel itinerary" src="/media/sheet.webp" loading="lazy" decoding="async"></div><div class="device comic "><img alt="An illustrated comic open in the reader" src="/media/comic.webp" loading="lazy" decoding="async"></div><div class="device film "><img alt="A film playing in landscape" src="/media/film.webp" loading="lazy" decoding="async"></div></div><div class="detail"><div class="appname"><img src="/media/moadock.png" alt="" width="60" height="60">MoaDock</div>
+ <h2>A bookshelf and a cinema<br>in your pocket</h2>
+ <p>A comic for your commute, a movie for the weekend. Open local files in MoaDock without signing in.</p>
+ <a class="cta textlink" href="/moadock/#en">See what MoaDock can do <svg class="ic arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></section><section class="comicband"><div class="wrap strip"><div><p class="overline">MOA’S BOOKSHELF  ·  5 EPISODES</p>
+ <h2>Open your first book<br>with Moa the otter.</h2>
+ <a class="cta ink" href="/moadock/guide/">Read the comic in Korean <svg class="ic arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><a class="comicpeek" href="/moadock/guide/" aria-label="Read episode one in Korean"><img src="/moadock/guide/moa-01.jpg" width="1080" height="9200" alt="Moa looking for the missing whale book" loading="lazy"></a></div></section></main><footer id="en-contact"><div class="wrap"><div class="closing"><div><a class="brand" href="/#en" aria-label="MoaCraft home"><img src="/media/moacraft.png" width="1254" height="1254" alt="MoaCraft"></a><p>MoaCraft © 2026</p></div><div class="reach"><p>Questions or suggestions?</p><div class="email"><a href="mailto:moacraft.support@gmail.com">moacraft.support@gmail.com</a><button data-copy type="button" aria-label="Copy email address"><svg class="ic copy" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5v-.5A2.5 2.5 0 0 0 12.5 2h-8A2.5 2.5 0 0 0 2 4.5v8A2.5 2.5 0 0 0 4.5 15H5"/></svg><svg class="ic check" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button></div><span class="note" role="status"></span></div></div>
+ <div class="footlinks"><a href="/#en">MoaCraft</a><a href="/moadock/#en">MoaDock</a><a href="/moadock/guide/">Guide (KO)</a><a href="/moadock/privacy/en.html" class="policy">Privacy Policy</a><a href="/moadock/privacy/en.html#rights">Request data deletion</a></div></div></footer></div>
+</body></html>
