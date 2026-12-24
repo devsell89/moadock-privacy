@@ -1,35 +1,271 @@
 <!doctype html>
-<html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MoaDock · 모아독 | MoaCraft</title>
 <meta name="description" content="MoaDock by MoaCraft is an Android reader and media player with optional Google Drive access and progress sync.">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:#191938;font:1rem/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}header{background:#171635;color:white}nav,main,footer,.brand{max-width:1060px;margin:auto;padding:22px 5vw}nav,footer,.brand{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}nav{font-size:.93rem;border-bottom:1px solid #ffffff30}nav strong{margin-right:auto}a{color:#00675d;text-underline-offset:.23em}nav a{color:#8fe2d3}.brand{padding-block:48px;gap:clamp(16px,4vw,46px)}img{width:clamp(72px,16vw,120px);height:auto;border-radius:23%;border:1px solid #ffffff2a}h1{font-size:clamp(32px,7vw,62px);letter-spacing:-.04em;line-height:1.14;margin:0}.tag{margin:6px 0 0;color:#88ded0;font-weight:600}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;padding-block:40px}h2{font-size:1.55rem;line-height:1.35;letter-spacing:-.025em;margin:0}h3{font-size:1.1rem;margin:1.5rem 0 0}p{margin:.55rem 0;color:#41465d}section{scroll-margin-top:20px}section>a{display:inline-block;margin-top:1rem;font-weight:650}footer{border-top:1px solid #d6dbe6;font-size:.94rem;justify-content:space-between;padding-bottom:42px}@media(max-width:700px){main{display:block}section+section{margin-top:36px;border-top:1px solid #d6dbe6;padding-top:36px}.tag{font-size:.9rem}}
-</style><link rel="canonical" href="https://moacraft.com/moadock/">
+<link rel="canonical" href="https://moacraft.com/moadock/">
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--navy:#171635;--navy-soft:#23224d;--ink:#161b33;--body:#3c435c;--muted:#5c657e;--bg:#f5f7fb;--card:#ffffff;--line:#dce2ee;--mint:#5ce6c8;--sea:#00675d;--sea-hover:#00524a;--tint:#eaf7f4;--focus:#d98218}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--body);font:1rem/1.72 system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--sea);text-underline-offset:.24em}
+a:hover{color:var(--sea-hover)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--navy);padding:10px 16px;font-weight:700;z-index:100}
+.skip:focus{left:12px;top:12px}
+.wrap{width:min(1080px,92%);margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:12px}
+.logo-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;border-radius:10px;padding:2px}
+.logo-link:hover{opacity:.9}
+.brand-svg{display:block;height:36px;width:auto}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a{color:#d8e4f5;text-decoration:none;font-size:.93rem;font-weight:600;padding:8px 14px;border-radius:999px;transition:background .15s,color .15s}
+.nav-links a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav-links a[aria-current="page"]{background:var(--mint);color:var(--navy);font-weight:750}
+.hero{background:linear-gradient(155deg,var(--navy) 0%,var(--navy-soft) 100%);color:#fff;padding:56px 0 60px}
+.kicker{display:inline-block;color:var(--mint);font-size:.82rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.hero h1{margin:0;color:#fff;font-size:clamp(2rem,5vw,3.1rem);line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
+.hero p{margin:16px 0 0;color:#d6def0;font-size:1.06rem;max-width:62ch}
+.cta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:.95rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;line-height:1.3;transition:transform .12s,background .15s,border-color .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--mint);color:var(--navy)}
+.btn-primary:hover{background:#7beed5;color:var(--navy)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.16);color:#fff}
+.btn-outline{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-outline:hover{border-color:var(--sea);color:var(--sea)}
+.btn-copy{background:#eef4f3;color:var(--sea);border:1px solid #c7e3de;padding:8px 14px;border-radius:10px;font-size:.88rem;font-weight:700;cursor:pointer}
+.btn-copy:hover{background:#dff0ec}
+main{padding-block:44px 64px}
+.section-block{margin-bottom:44px}
+.section-block:last-child{margin-bottom:0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h2{margin:0;color:var(--ink);font-size:clamp(1.4rem,3vw,1.85rem);line-height:1.3;letter-spacing:-.025em}
+h3{margin:0 0 8px;color:var(--ink);font-size:1.12rem;line-height:1.4}
+.sub-desc{margin:6px 0 0;color:var(--muted);font-size:.96rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 2px 10px rgba(23,22,53,.04)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.product-card{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.md-icon{width:clamp(76px,12vw,108px);height:auto;border-radius:22%;border:1px solid rgba(255,255,255,.18);display:block;flex-shrink:0}
+.badge{display:inline-block;background:var(--tint);color:var(--sea);font-size:.8rem;font-weight:750;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.dir-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;transition:border-color .15s,transform .12s}
+.dir-card:hover{border-color:var(--sea);transform:translateY(-2px)}
+.dir-path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;color:var(--sea);font-weight:700}
+.dir-title{font-weight:750;color:var(--ink);font-size:1.02rem}
+.dir-desc{font-size:.9rem;color:var(--muted);margin:0}
+.lang-jump{display:inline-flex;background:rgba(255,255,255,.1);padding:4px;border-radius:999px;gap:4px}
+.lang-jump a{color:#e6eefb;text-decoration:none;font-size:.86rem;font-weight:700;padding:5px 14px;border-radius:999px}
+.lang-jump a:hover{background:rgba(255,255,255,.18);color:#fff}
+.drive-box{background:var(--tint);border:1px solid #c3e4dc;border-left:4px solid var(--sea);border-radius:14px;padding:22px 24px;margin-top:20px}
+.drive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+.drive-item{background:#fff;border:1px solid #d5ebe5;border-radius:12px;padding:16px 18px}
+.drive-item h4{margin:0 0 6px;color:var(--ink);font-size:1rem}
+.drive-item p{margin:0;font-size:.93rem}
+code{font-size:.88em;color:#065750;background:#e6f4f0;border-radius:5px;padding:.1em .35em}
+.policy-note{margin:14px 0 0;font-size:.93rem;color:var(--ink);font-weight:600}
+.breadcrumb{font-size:.88rem;color:#b8c7e0;margin-bottom:14px}
+.breadcrumb a{color:var(--mint);text-decoration:none;font-weight:650}
+.breadcrumb a:hover{text-decoration:underline}
+.divider{border:0;border-top:1px solid var(--line);margin:44px 0}
+.site-footer{background:#fff;border-top:1px solid var(--line);padding:30px 0 42px;color:var(--muted);font-size:.93rem}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.footer-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.footer-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.copy-status{font-size:.85rem;color:var(--sea);font-weight:700}
+@media(max-width:860px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.drive-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.grid-2,.grid-4{grid-template-columns:1fr}.product-card{grid-template-columns:1fr;gap:16px}.hero{padding:38px 0 42px}.card{padding:20px}}</style>
 <script>
 if (/^#(content|toc|files|drive|services|purchases|deletion|rights)$/.test(location.hash)) {
   location.replace('/moadock/privacy/' + location.hash);
 }
-</script></head><body>
-<header><nav aria-label="언어 선택 / Language"><strong>MoaCraft</strong><a href="#ko">한국어</a><a href="#en" lang="en">English</a></nav>
-<div class="brand"><img width="120" height="120" alt="" src="data:image/png;base64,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"><div><h1>MoaDock</h1><p class="tag">모아독 · Android</p></div></div></header>
-<main>
-<section id="ko"><h2>문서·만화·영상을 한곳에서</h2>
-<p>모아독은 MoaCraft가 만든 안드로이드용 뷰어 겸 미디어 플레이어입니다. 로그인 없이 기기에 저장된 PDF, HWP, 전자책과 압축 만화를 읽고 영상과 음악을 재생할 수 있습니다.</p>
-<h3>Google Drive 파일 열기</h3>
-<p>관리에서 ‘Google Drive 연결’을 선택하면 폴더를 탐색하고 원하는 파일을 열 수 있습니다. 앱에서 기존 폴더와 파일을 탐색할 수 있도록 Drive 전체의 읽기 전용 권한을 요청합니다. 이 권한으로 원본을 수정하거나 삭제할 수 없습니다.</p>
-<h3>기기 간 이어보기와 설정 백업</h3>
-<p>이어보기를 켜면 읽던 위치와 파일 식별 정보를 Drive의 앱 전용 폴더에 저장합니다. 설정도 선택해 백업하고 복원할 수 있습니다. 이 기능만 사용할 때는 Drive 전체 읽기 권한이 필요 없습니다.</p>
-<p>두 기능 모두 선택 사항입니다. Google에서 받은 데이터를 광고에 사용하지 않습니다.</p>
-<p><a href="/guide/">웹툰으로 배우는 모아독 · 모아의 서랍장 5편</a></p>
-<a href="https://moacraft.com/moadock/privacy/">개인정보처리방침</a></section>
-<section id="en" lang="en"><h2>Read and play your files in one app</h2>
-<p>MoaDock is an Android reader and media player by MoaCraft. Open local PDFs, HWP documents, e-books and comic archives, or play videos and music without signing in.</p>
-<h3>Open files from Google Drive</h3>
-<p>Choose “Connect to Google Drive” under Manage to browse existing folders and open files. MoaDock requests read-only access across Drive to list folders and read the files you select. This permission cannot change or delete your originals.</p>
-<h3>Resume across devices and back up settings</h3>
-<p>When you enable sync, MoaDock saves reading positions and file identifiers in its private app data folder on Drive. You can also back up and restore settings. These features work without read access to the rest of your Drive.</p>
-<p>Both connections are optional. MoaDock does not use Google user data for advertising.</p>
-<p><a href="/guide/" hreflang="ko">MoaDock comic guide (in Korean)</a></p>
-<a href="https://moacraft.com/moadock/privacy/en.html">Privacy Policy</a></section></main>
-<footer><strong>MoaCraft · Support / 문의</strong><a href="mailto:moacraft.support@gmail.com">moacraft.support@gmail.com</a></footer></body></html>
+</script>
+</head>
+<body>
+<a class="skip" href="#ko">본문 바로가기</a>
+<header class="site-header">
+<div class="wrap nav-bar">
+  <a class="logo-link" href="/" aria-label="MoaCraft 메인으로 이동"><svg class="brand-svg" width="132" height="36" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect width="220" height="60" rx="12" fill="#171635"/>
+<path d="M22 44V16H32.5L42 31.5L51.5 16H62V44H53V28.5L44.2 42H39.8L31 28.5V44H22Z" fill="#FFFFFF"/>
+<text x="70" y="27" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="800" letter-spacing="-0.02em">oa</text>
+<text x="70" y="44" fill="#5ce6c8" font-family="system-ui,-apple-system,sans-serif" font-size="21" font-weight="900" letter-spacing="-0.03em">Craft</text>
+<rect x="22" y="49" width="176" height="2.6" rx="1.3" fill="#FFFFFF"/>
+</svg></a>
+  <nav class="nav-links" aria-label="주요 메뉴">
+    <a href="/">MoaCraft</a>
+    <a href="/moadock/" aria-current="page">MoaDock</a>
+    <a href="/moadock/guide/">사용 가이드</a>
+    <a href="/moadock/privacy/">개인정보처리방침</a>
+  </nav>
+</div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="/">MoaCraft</a> &nbsp;›&nbsp; MoaDock</div>
+    <div class="product-card">
+      <img class="md-icon" width="120" height="120" alt="MoaDock 로고" src="data:image/png;base64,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">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+          <span class="kicker" style="margin:0">MoaDock · 모아독 · Android</span>
+          <div class="lang-jump" aria-label="언어 바로가기">
+            <a href="#ko">한국어</a>
+            <a href="#en" lang="en">English</a>
+          </div>
+        </div>
+        <h1>문서·만화·영상을 한곳에서</h1>
+        <p>로그인 없이 기기 속 파일을 바로 열고, 필요할 때만 Google Drive로 이어 보는 안드로이드 뷰어 겸 미디어 플레이어입니다.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/moadock/guide/">웹툰으로 사용법 보기</a>
+          <a class="btn btn-ghost" href="/moadock/privacy/">개인정보처리방침 보기</a>
+          <a class="btn btn-ghost" href="mailto:moacraft.support@gmail.com">문의하기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <!-- Korean Section -->
+  <section class="section-block" id="ko" aria-labelledby="ko-title">
+    <div class="section-head">
+      <div>
+        <span class="badge">한국어 안내</span>
+        <h2 id="ko-title">모아독, 이렇게 사용합니다</h2>
+        <p class="sub-desc">회원가입이나 로그인 없이 안드로이드 기기에 저장된 파일을 바로 열 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <h3>문서 열기</h3>
+        <p style="margin:0">HWP·HWPX 한글 문서부터 PDF, Office 문서까지 서랍장에 모아두고 필요할 때 확대해서 편하게 읽습니다.</p>
+      </article>
+      <article class="card">
+        <h3>책과 만화 읽기</h3>
+        <p style="margin:0">전자책(EPUB·TXT)은 글자 크기와 줄 간격을 맞추고, 압축 만화(ZIP·CBZ)는 압축을 풀지 않고 세로 연속 스크롤이나 책 넘김으로 읽습니다.</p>
+      </article>
+      <article class="card">
+        <h3>영상과 음악</h3>
+        <p style="margin:0">기기에 담긴 동영상을 구간 반복과 자막 위치 조절로 감상하고, 음악 플레이리스트와 가사 보기를 함께 이용합니다.</p>
+      </article>
+      <article class="card">
+        <h3>기기 간 이어보기</h3>
+        <p style="margin:0">휴대폰에서 읽던 책이나 보던 영상을 태블릿 등 다른 기기에서 같은 위치부터 이어 볼 수 있습니다.</p>
+      </article>
+    </div>
+
+    <div class="drive-box">
+      <h3>Google Drive 연결과 권한 안내 (선택 기능)</h3>
+      <p style="margin:0">Google Drive 연결은 선택 사항이며, 기능에 따라 필요한 권한이 다릅니다.</p>
+      <div class="drive-grid">
+        <div class="drive-item">
+          <h4>1. Google Drive 파일 열기 (전체 읽기 전용)</h4>
+          <p>관리에서 ‘Google Drive 연결’을 선택하면 기존 폴더와 파일을 탐색하고 원하는 파일을 열 수 있도록 Drive 전체의 읽기 전용 권한(<code>drive.readonly</code>)을 요청합니다. 이 권한으로 원본을 수정하거나 삭제하지 않습니다.</p>
+        </div>
+        <div class="drive-item">
+          <h4>2. 기기 간 이어보기와 설정 백업 (앱 전용 공간)</h4>
+          <p>이어보기를 켜면 읽던 위치와 파일 식별 정보를 Drive의 앱 전용 데이터 영역(<code>drive.appdata</code>)에 저장하며 설정 백업·복원도 지원합니다. 이 기능만 사용할 때는 Drive 전체 읽기 권한을 요청하지 않습니다. 로컬 원본 파일은 자동으로 업로드되지 않습니다.</p>
+        </div>
+      </div>
+      <p class="policy-note">두 기능 모두 선택 사항입니다. Google 사용자 데이터를 광고에 사용하지 않습니다.</p>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-outline" href="/moadock/guide/">웹툰으로 배우는 모아독 · 모아의 서랍장 5편</a>
+      <a class="btn btn-outline" href="/moadock/privacy/">개인정보처리방침 (국문)</a>
+      <a class="btn btn-outline" href="mailto:moacraft.support@gmail.com">문의하기 (moacraft.support@gmail.com)</a>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- English Section -->
+  <section class="section-block" id="en" lang="en" aria-labelledby="en-title">
+    <div class="section-head">
+      <div>
+        <span class="badge">English</span>
+        <h2 id="en-title">Read and play your files in one app</h2>
+        <p class="sub-desc">MoaDock is an Android reader and media player by MoaCraft. Open local files without signing in.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Open documents</h3>
+        <p style="margin:0">Read local PDFs, Office files, and HWP/HWPX documents in one place with smooth zoom and navigation.</p>
+      </article>
+      <article class="card">
+        <h3>Read books and comics</h3>
+        <p style="margin:0">Adjust font size and spacing for e-books (EPUB, TXT), and open comic archives (ZIP, CBZ) directly without extracting.</p>
+      </article>
+      <article class="card">
+        <h3>Watch videos and play music</h3>
+        <p style="margin:0">Play local videos with A–B repeat and adjustable subtitles, and listen to your music playlists with lyrics support.</p>
+      </article>
+      <article class="card">
+        <h3>Resume across devices</h3>
+        <p style="margin:0">Pick up where you left off across your Android devices using optional sync stored in Drive’s private app folder.</p>
+      </article>
+    </div>
+
+    <div class="drive-box">
+      <h3>Optional Google Drive permissions</h3>
+      <p style="margin:0">Connecting Google Drive is completely optional, and each feature uses only the scope it needs.</p>
+      <div class="drive-grid">
+        <div class="drive-item">
+          <h4>1. Open files from Google Drive (Read-only)</h4>
+          <p>Choose “Connect to Google Drive” under Manage to browse existing folders and open files. MoaDock requests read-only access across Drive (<code>drive.readonly</code>) to list folders and read the files you select. This permission cannot change or delete your originals.</p>
+        </div>
+        <div class="drive-item">
+          <h4>2. Resume across devices &amp; settings backup (App data)</h4>
+          <p>When you enable sync, MoaDock saves reading positions and file identifiers in its private app data folder on Drive (<code>drive.appdata</code>), along with optional settings backups. These features work without read access to the rest of your Drive, and local original files are not automatically uploaded.</p>
+        </div>
+      </div>
+      <p class="policy-note">Both connections are optional. MoaDock does not use Google user data for advertising.</p>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-outline" href="/moadock/guide/" hreflang="ko">MoaDock comic guide (in Korean)</a>
+      <a class="btn btn-outline" href="/moadock/privacy/en.html">Privacy Policy (English)</a>
+      <a class="btn btn-outline" href="mailto:moacraft.support@gmail.com">Contact Support</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+  <div class="footer-left">
+    <a class="logo-link" href="/" aria-label="MoaCraft 메인으로 이동"><svg class="brand-svg" width="132" height="36" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect width="220" height="60" rx="12" fill="#171635"/>
+<path d="M22 44V16H32.5L42 31.5L51.5 16H62V44H53V28.5L44.2 42H39.8L31 28.5V44H22Z" fill="#FFFFFF"/>
+<text x="70" y="27" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="800" letter-spacing="-0.02em">oa</text>
+<text x="70" y="44" fill="#5ce6c8" font-family="system-ui,-apple-system,sans-serif" font-size="21" font-weight="900" letter-spacing="-0.03em">Craft</text>
+<rect x="22" y="49" width="176" height="2.6" rx="1.3" fill="#FFFFFF"/>
+</svg></a>
+    <span>© MoaCraft · Support / 문의</span>
+  </div>
+  <div class="footer-right">
+    <a href="mailto:moacraft.support@gmail.com">moacraft.support@gmail.com</a> <button type="button" class="btn-copy" data-copy-email data-copied="복사 완료">이메일 복사</button>
+  </div>
+</div>
+</footer>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-copy-email]');
+  if(!b)return;
+  var email='moacraft.support@gmail.com';
+  var done=function(){
+    var orig=b.getAttribute('data-orig')||b.textContent;
+    b.setAttribute('data-orig',orig);
+    b.textContent=b.getAttribute('data-copied')||'복사됨';
+    setTimeout(function(){b.textContent=orig;},1800);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(email).then(done,function(){prompt('Email:',email);});
+  }else{prompt('Email:',email);}
+});
+</script>
+</body>
+</html>

@@ -1,53 +1,88 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>MoaDock · 개인정보처리방침</title><link rel="alternate" hreflang="en" href="en.html"><style>*{box-sizing:border-box}
-:root{color-scheme:light;--ink:#152c3c;--body:#324959;--muted:#516775;--line:#dbe4e4;--sea:#00675e;--tint:#eaf5f1}
-html{scroll-padding-top:24px}
-body{margin:0;background:#fff;color:var(--body);font:1rem/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MoaDock · 개인정보처리방침 | MoaCraft</title>
+<link rel="canonical" href="https://moacraft.com/moadock/privacy/">
+<link rel="alternate" hreflang="en" href="en.html">
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--navy:#171635;--ink:#161b33;--body:#324056;--muted:#5a667c;--bg:#f5f7fb;--card:#ffffff;--line:#dce2ee;--mint:#5ce6c8;--sea:#00675d;--tint:#eaf7f4;--focus:#d98218}
+html{scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--body);font:1rem/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 a{color:var(--sea);text-underline-offset:.24em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid #c38015;outline-offset:4px}
-header,footer{border-bottom:1px solid var(--line)}
-.wrap{width:min(1100px,92%);margin-inline:auto}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:20px}
-.brand{font-size:1.38rem;font-weight:800;letter-spacing:-.045em;color:var(--ink);line-height:1.4}
-.brand b{color:var(--sea)}
-.lang{display:flex;background:#f0f4f4;padding:4px;border-radius:25px;font-size:.88rem;font-weight:600}
-.lang a,.lang span{padding:5px 15px;border-radius:20px;text-decoration:none;color:var(--body)}
-.lang span{background:var(--ink);color:white}
-.lang a:hover{background:#fff}
-.hero{padding:52px 0 36px}
-.kicker{color:var(--sea);font-weight:700;letter-spacing:.1em;font-size:.8rem;margin-bottom:7px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;top:-200px;left:12px;padding:10px 14px;background:#fff;color:var(--navy);font-weight:700;z-index:100}
+.skip:focus{top:10px}
+.wrap{width:min(1080px,92%);margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:12px}
+.logo-link{display:inline-flex;align-items:center;text-decoration:none;border-radius:10px;padding:2px}
+.logo-link:hover{opacity:.9}
+.brand-svg{display:block;height:36px;width:auto}
+.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav-links a{color:#d8e4f5;text-decoration:none;font-size:.9rem;font-weight:600;padding:7px 12px;border-radius:999px}
+.nav-links a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav-links a[aria-current="page"]{background:var(--mint);color:var(--navy);font-weight:750}
+.lang{display:flex;background:rgba(255,255,255,.1);padding:3px;border-radius:25px;font-size:.84rem;font-weight:650}
+.lang a,.lang span{padding:4px 12px;border-radius:20px;text-decoration:none;color:#d8e4f5}
+.lang span{background:#fff;color:var(--navy)}
+.lang a:hover{background:rgba(255,255,255,.18);color:#fff}
+.hero{padding:42px 0 28px}
+.kicker{color:var(--sea);font-weight:750;letter-spacing:.1em;font-size:.8rem;margin-bottom:7px}
 h1,h2,h3{color:var(--ink);line-height:1.35;text-wrap:balance;margin:0}
-h1{font-size:clamp(1.95rem,5vw,3.18rem);letter-spacing:-.052em}
-.meta{color:var(--muted);font-size:.91rem;margin:12px 0 25px}
-.summary{display:grid;grid-template-columns:1fr auto;align-items:center;background:var(--tint);border-left:4px solid var(--sea);border-radius:0 12px 12px 0;padding:22px 27px;gap:22px;font-size:1.02rem}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);letter-spacing:-.04em}
+.meta{color:var(--muted);font-size:.91rem;margin:10px 0 22px}
+.summary{display:grid;grid-template-columns:1fr auto;align-items:center;background:var(--tint);border:1px solid #c3e4dc;border-left:4px solid var(--sea);border-radius:0 14px 14px 0;padding:20px 24px;gap:20px;font-size:1rem}
 .summary p{margin:0}
-.summary a{font-weight:650;font-size:.94rem}
-.layout{display:grid;grid-template-columns:245px minmax(0,1fr);align-items:start;gap:clamp(26px,6vw,83px);padding:8px 0 62px}
-.index{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto}
-.index h2{font-size:1rem;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.index a{display:flex;gap:12px;align-items:baseline;padding:9px 0;font-size:.92rem;line-height:1.5;color:var(--body);text-decoration:none}
+.summary a{font-weight:700;font-size:.94rem}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);align-items:start;gap:clamp(24px,5vw,56px);padding:8px 0 62px}
+.index{position:sticky;top:82px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;max-height:calc(100vh - 104px);overflow:auto}
+.index h2{font-size:.98rem;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.index a{display:flex;gap:10px;align-items:baseline;padding:8px 0;font-size:.9rem;line-height:1.45;color:var(--body);text-decoration:none}
 .index a:hover,.index a:focus-visible{color:var(--sea);text-decoration:underline}
-.num{color:var(--sea);font-weight:700;font-variant-numeric:tabular-nums;font-size:.84rem;letter-spacing:.02em}
-article{max-width:76ch}
-section{padding-block:32px;border-top:1px solid var(--line)}
+.num{color:var(--sea);font-weight:750;font-variant-numeric:tabular-nums;font-size:.84rem;letter-spacing:.02em}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 34px;max-width:78ch}
+section{padding-block:28px;border-top:1px solid var(--line)}
 section:first-child{border:0;padding-top:0}
 section:last-child{padding-bottom:0}
-section h2{font-size:1.46rem;letter-spacing:-.03em;display:flex;align-items:baseline;gap:14px}
-section h2 .num{font-size:1.04rem}
-h3{margin:24px 0 6px;font-size:1.085rem;letter-spacing:-.018em}
+section h2{font-size:1.4rem;letter-spacing:-.025em;display:flex;align-items:baseline;gap:12px}
+section h2 .num{font-size:1rem}
+h3{margin:22px 0 6px;font-size:1.06rem;letter-spacing:-.015em;line-height:1.45}
 p{margin:9px 0 0}
-.note{font-size:.94rem;color:var(--muted)}
-.refs{font-size:.93rem;display:flex;gap:6px 22px;flex-wrap:wrap;margin-top:13px}
-code{font-size:.91em;color:#075c57;background:#eef6f4;border-radius:4px;padding:.05em .24em;word-break:break-word}
-footer{border-top:1px solid var(--line);border-bottom:0;background:#f7f9f8;color:var(--muted);font-size:.9rem}
-.skip{position:absolute;top:-200px;padding:10px;background:#fff}
-.skip:focus{top:5px}
-@media(max-width:850px){.layout{display:block}.index{position:static;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-bottom:34px;border-bottom:1px solid var(--line);padding-bottom:16px}.index h2{grid-column:1/-1;margin-bottom:6px}.hero{padding:35px 0 23px}.summary{grid-template-columns:1fr;gap:6px;padding:18px}.wrap{width:min(92%,670px)}}
-@media(max-width:540px){.wrap{width:89%}.lang a,.lang span{padding:5px 11px}.bar{padding:14px 0}.index{grid-template-columns:1fr}.index a{padding:7px 0}.hero{padding-top:27px}.summary{padding:14px 16px}.summary p{font-size:.97rem}section h2{font-size:1.31rem;gap:10px}section{padding:26px 0}.layout{padding-bottom:36px}.brand{font-size:1.21rem}.meta{font-size:.84rem;margin-bottom:18px}}
-@media print{@page{margin:18mm}body{font-size:10.5pt;color:black;line-height:1.5}.index,.lang,.skip,footer a{display:none}.wrap,.layout,.summary{display:block;width:100%;padding:0}.hero,section{padding:15px 0}article{max-width:none}h1{font-size:23pt}h2,h3{break-after:avoid}p{orphans:3;widows:3}.summary{border:0}.bar{padding:5px 0}a{color:inherit}}p+p{margin-top:.8em}p,code,a{overflow-wrap:anywhere}h3{line-height:1.45}</style></head>
-<body id="top"><a class="skip" href="#content">본문 바로가기</a>
-<header><div class="bar wrap"><div class="brand">Moa<b>Dock</b></div><nav class="lang" aria-label="언어"><span aria-current="page">한국어</span><a href="en.html" hreflang="en" lang="en">English</a></nav></div></header>
+p+p{margin-top:.8em}
+p,code,a{overflow-wrap:anywhere}
+.refs{font-size:.92rem;display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:14px}
+code{font-size:.9em;color:#065750;background:#e6f4f0;border-radius:4px;padding:.08em .28em;word-break:break-word}
+footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:.92rem;padding-block:14px}
+@media(max-width:850px){.layout{display:block}.index{position:static;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-bottom:24px}.index h2{grid-column:1/-1;margin-bottom:4px}.hero{padding:30px 0 20px}.summary{grid-template-columns:1fr;gap:8px;padding:18px}article{padding:24px 22px}}
+@media(max-width:540px){.index{grid-template-columns:1fr}.summary{padding:14px 16px}section h2{font-size:1.25rem;gap:10px}article{padding:20px 16px}}
+@media print{@page{margin:18mm}body{font-size:10.5pt;color:black;background:#fff;line-height:1.5}.index,.lang,.skip,.nav-links,footer a{display:none}.site-header{position:static;background:#fff;color:#000;border-bottom:1px solid #000}.wrap,.layout,.summary,article{display:block;width:100%;padding:0;border:0;max-width:none}h2,h3{break-after:avoid}p{orphans:3;widows:3}a{color:inherit}}</style>
+</head>
+<body id="top">
+<a class="skip" href="#content">본문 바로가기</a>
+<header class="site-header"><div class="bar wrap">
+  <a class="logo-link" href="/" aria-label="MoaCraft 메인으로 이동"><svg class="brand-svg" width="132" height="36" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect width="220" height="60" rx="12" fill="#171635"/>
+<path d="M22 44V16H32.5L42 31.5L51.5 16H62V44H53V28.5L44.2 42H39.8L31 28.5V44H22Z" fill="#FFFFFF"/>
+<text x="70" y="27" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="800" letter-spacing="-0.02em">oa</text>
+<text x="70" y="44" fill="#5ce6c8" font-family="system-ui,-apple-system,sans-serif" font-size="21" font-weight="900" letter-spacing="-0.03em">Craft</text>
+<rect x="22" y="49" width="176" height="2.6" rx="1.3" fill="#FFFFFF"/>
+</svg></a>
+  <div class="header-right">
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="/">MoaCraft</a>
+      <a href="/moadock/">MoaDock</a>
+      <a href="/moadock/guide/">사용 가이드</a>
+      <a href="/moadock/privacy/" aria-current="page">개인정보처리방침</a>
+    </nav>
+    <nav class="lang" aria-label="언어"><span aria-current="page">한국어</span><a href="en.html" hreflang="en" lang="en">English</a></nav>
+  </div>
+</div></header>
 <main class="wrap" id="content"><div class="hero"><div class="kicker">MOACRAFT &nbsp; / &nbsp; ANDROID</div><h1>개인정보처리방침</h1><p class="meta">시행일 및 최종 수정일 <time datetime="2026-12-22">2026년 12월 22일</time></p><div class="summary"><p>MoaCraft가 운영하는 MoaDock은 회원가입 없이 기기의 파일을 열 수 있습니다. Drive 연결과 외부 전송은 선택 사항입니다. 광고를 제공하는 버전에서는 로그인하지 않아도 광고 SDK가 정보를 처리할 수 있습니다.</p><a href="mailto:moacraft.support@gmail.com">moacraft.support@gmail.com</a></div></div>
 <div class="layout"><nav class="index" aria-labelledby="toc"><h2 id="toc">목차</h2><a href="#files"><span class="num" aria-hidden="true">01</span>기기 내 파일과 권한</a><a href="#drive"><span class="num" aria-hidden="true">02</span>Google Drive 동기화</a><a href="#services"><span class="num" aria-hidden="true">03</span>외부 연결과 공유</a><a href="#purchases"><span class="num" aria-hidden="true">04</span>광고와 구독</a><a href="#deletion"><span class="num" aria-hidden="true">05</span>보관 기간과 삭제 방법</a><a href="#rights"><span class="num" aria-hidden="true">06</span>권리 행사와 문의</a></nav><article>
 <section id="files"><h2><span class="num" aria-hidden="true">01</span>기기 내 파일과 권한</h2><h3>기기에서 읽고 관리하는 정보</h3><p>파일을 열고 이어보기 위해 선택한 파일·폴더의 위치, 이름과 크기, 표지, 최근 열람 위치와 시각, 책갈피, 메모, 일기, 재생목록과 설정을 기기에 저장합니다. 미리보기·변환·오프라인 열람에는 캐시, 임시 파일이나 다운로드 사본을 사용합니다. 폴더 잠금에 필요한 PIN 검증 정보는 기기의 보안 저장소에 보관합니다. 기기의 백업 설정에 따라 일부 앱 데이터가 OS 백업에 포함될 수 있습니다.</p><h3>Android 권한과 선택권</h3><p>시스템 파일·사진 선택기로 고른 항목에 접근합니다. 주변 기기 또는 로컬 네트워크 권한은 NAS 연결, Wi-Fi 파일 수신 및 TV 연결에, 알림과 포그라운드 서비스는 재생·읽어 주기 및 지원되는 다운로드에 쓰입니다. 네트워크 상태는 데이터 사용 설정에, 오디오 설정은 음량 조절에 사용합니다. 기기 전체 밝기를 바꾸려면 시스템 설정 변경을 별도로 허용해야 합니다. 권한은 Android 설정에서 변경할 수 있으며 거부하면 관련 기능이 제한될 수 있습니다.</p></section>
@@ -62,4 +97,12 @@ footer{border-top:1px solid var(--line);border-bottom:0;background:#f7f9f8;color
 <h3>Google Play 구독</h3><p>연간 광고 제거 구독은 Google Play에서 결제합니다. 앱은 상품 ID, 구매 토큰과 구독 상태를 이용해 구매를 확인하고 구독 혜택을 적용하거나 복원합니다. 앱에 카드 번호를 입력할 필요는 없습니다. 구독 관리와 해지는 Google Play에서 하세요. 앱을 삭제해도 구독은 취소되지 않습니다.</p><p>Google은 광고와 결제 관련 정보를 자체 정책에 따라 보관합니다. 광고 및 결제 기록은 앱 데이터 초기화로 삭제되지 않습니다.</p><div class="refs"><a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a><a href="https://support.google.com/googleplay/answer/7018481?hl=ko">Google Play 구독 관리</a></div></section>
 <section id="deletion"><h2><span class="num" aria-hidden="true">05</span>보관 기간과 삭제 방법</h2><h3>기기와 저장소에서 삭제하기</h3><p>기기 기록과 설정은 사용자가 삭제하거나 앱 데이터를 초기화할 때까지 보관할 수 있습니다. Android 설정에서 앱의 저장공간을 삭제하면 브라우저 데이터, 기기 전용 기록과 설정도 지워지므로 필요한 자료를 먼저 백업하세요. 캐시는 설정에서 정리할 수 있습니다. 내려받은 파일, 편집 사본, 내보낸 자료와 OS 백업은 저장 위치에서 따로 관리하세요. 기록 목록 정리만으로 책갈피와 일기까지 지워지지 않습니다. 연결된 서버의 계정이나 원본은 해당 서버에서 관리합니다.</p><h3>동기화 기록 삭제와 연결 해제</h3><p>기록 관리에서 ‘동기화 기록도 삭제’를 선택하고 동기화를 완료하면 삭제 내용이 다른 기기에도 반영됩니다. 기본적으로 꺼져 있는 자동 정리를 켜면 동기화할 때 30일간 갱신되지 않은 이어보기 기록을 정리합니다. 미디어 기록은 미디어 동기화를 켰을 때만 대상에 포함됩니다. 삭제를 다른 기기에도 적용하기 위해 삭제 시각과 동기화 식별자가 남을 수 있습니다. 로그아웃만으로 Drive 백업이 삭제되지는 않습니다. Drive의 앱 관리에서 MoaDock의 숨겨진 앱 데이터를 삭제하면 설정 백업과 동기화한 일기·책갈피까지 함께 사라질 수 있습니다. 기기에 남은 자료를 다시 올리지 않으려면 먼저 모든 기기에서 동기화를 끄세요. Google 계정의 연결된 앱에서 접근 권한을 철회할 수 있습니다.</p><div class="refs"><a href="https://myaccount.google.com/connections?hl=ko">Google 계정 연결 관리</a></div></section>
 <section id="rights"><h2><span class="num" aria-hidden="true">06</span>권리 행사와 문의</h2><p>MoaDock의 개인정보 보호 및 고충 처리는 운영자 MoaCraft가 담당합니다. 개인정보 열람·정정·삭제·처리 정지와 동의 철회 요청은 <a href="mailto:moacraft.support@gmail.com">moacraft.support@gmail.com</a>으로 보내 주세요. 문의 시 앱 버전과 해당 기능만 알려 주셔도 됩니다. 비밀번호, 인증 코드 또는 문서 원본은 보내지 마세요.</p><h3>개인정보 보호와 요청 처리</h3><p>본인이나 법정대리인은 위 이메일로 요청할 수 있습니다. 처리에 필요한 최소 정보로 권한을 확인한 후 결과를 알려 드립니다. 기기에서만 관리되는 정보는 해당 기기에서 직접 확인·삭제할 수 있습니다. 앱은 기기의 접근 제어와 보안 저장소로 인증 정보를 보호합니다. 운영자가 관리하는 개인정보는 보관 목적이 끝나면 전자 파일을 복구하기 어려운 방식으로 삭제하며, 법령상 보존할 자료는 분리해 관리합니다.</p><h3>문의와 방침 변경</h3><p>이메일로 보내신 주소와 내용은 문의 처리와 회신에 사용합니다. 문의가 해결되면 법령에 따라 보관해야 하는 경우를 제외하고 삭제합니다. 처리 내용이 바뀌면 이 방침과 시행일을 갱신합니다.</p><h3>이 페이지에 접속할 때</h3><p>GitHub Pages에서 이 방침을 열면 GitHub는 보안을 위해 방문자의 IP 주소를 기록합니다. 이 페이지 자체에는 광고나 방문 분석 도구가 없습니다.</p><div class="refs"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보처리방침</a></div></section></article></div></main>
-<footer><div class="bar wrap"><span>MoaCraft &nbsp; · &nbsp; MoaDock</span><a href="#top">맨 위로 ↑</a></div></footer></body></html>
+<footer><div class="bar wrap"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><a class="logo-link" href="/" aria-label="MoaCraft 메인으로 이동"><svg class="brand-svg" width="132" height="36" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect width="220" height="60" rx="12" fill="#171635"/>
+<path d="M22 44V16H32.5L42 31.5L51.5 16H62V44H53V28.5L44.2 42H39.8L31 28.5V44H22Z" fill="#FFFFFF"/>
+<text x="70" y="27" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="800" letter-spacing="-0.02em">oa</text>
+<text x="70" y="44" fill="#5ce6c8" font-family="system-ui,-apple-system,sans-serif" font-size="21" font-weight="900" letter-spacing="-0.03em">Craft</text>
+<rect x="22" y="49" width="176" height="2.6" rx="1.3" fill="#FFFFFF"/>
+</svg></a><span>MoaCraft · MoaDock</span></div><a href="#top">맨 위로 ↑</a></div></footer>
+</body>
+</html>
